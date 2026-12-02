@@ -29,3 +29,7 @@ Spend extra reasoning on the decision carrying uncertainty. After that decision 
 - Parallelize independent pieces within available slots. Give overlapping files one writer at a time. Sequence reviews and UI walkthroughs after their inputs exist. Keep delegation at the lead unless a nested assignment has a concrete benefit and is authorized.
 - Ask workers to return changed files or findings, checks actually run, and remaining uncertainty. Inspect the combined change, verify the user-facing scenario and resolve conflicting findings. If a check fails, send the failing example to the worker best placed to fix it. Avoid repeating the whole investigation.
 - Measure efficiency by work through acceptance, including retries. Report observed checks and material limitations. Quote token or time savings only when measured.
+
+## Report subagent work
+
+At the end of the task, include a short Markdown table in the final chat reply with one row per subagent created. Use the columns Subagent, Model, Reasoning effort, and Assigned work. Use the actual model and effort used for each subagent, including fallbacks. Mark unavailable settings as unknown. For a reused subagent, summarize its assignments in the same row. If no subagents were created, say so in one sentence.
