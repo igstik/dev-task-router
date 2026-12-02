@@ -1,6 +1,6 @@
 ---
 name: dev-task-router
-description: Coordinate software development tasks across Codex subagents. Use when a feature, design, debugging task, or review would benefit from independently verifiable work or a specialized model, or when the user asks for model routing.
+description: Coordinate software development tasks across Codex subagents. Use when a feature, browser QA, design, debugging task, or PR review would benefit from independently verifiable work or a specialized model, or when the user asks for model routing.
 ---
 
 # Dev Task Router
@@ -29,6 +29,14 @@ Spend extra reasoning on the decision carrying uncertainty. After that decision 
 - Parallelize independent pieces within available slots. Give overlapping files one writer at a time. Sequence reviews and UI walkthroughs after their inputs exist. Keep delegation at the lead unless a nested assignment has a concrete benefit and is authorized.
 - Ask workers to return changed files or findings, checks actually run, and remaining uncertainty. Inspect the combined change, verify the user-facing scenario and resolve conflicting findings. If a check fails, send the failing example to the worker best placed to fix it. Avoid repeating the whole investigation.
 - Measure efficiency by work through acceptance, including retries. Report observed checks and material limitations. Quote token or time savings only when measured.
+
+## Route browser QA and PR reviews
+
+- **Browser checks for a new or changed web flow → Playwright Test Agents.** Give the worker the worktree, commit SHA, running test URL, expected behavior, and fixture or test-account instructions. Reuse the project's browser suite and run the relevant tests first when coverage already exists. Use `playwright_test_planner` for a focused browser walkthrough and scenario plan, `playwright_test_generator` when the task needs executable regression tests, and `playwright_test_healer` when an existing test breaks. Have Healer preserve assertions and report application defects separately. Return pass/fail with the tested SHA, environment, and available evidence.
+- **Pull request or branch diff review → the `pr_agent_reviewer` worker running PR-Agent.** Compare the intended base and head. Prefer PR-Agent's plain-diff mode for review in chat or before merge. Verify actionable findings against the checkout and report file, line, impact, and reviewed SHA. Use any separately authorized GitHub publishing workflow only when asked to post results.
+- Prefer the named Playwright role if the host exposes it. If the host offers only general subagents, assign an appropriately modeled worker the same scope and tell it which specialist tool to run. If a tool or credential is unavailable, continue with the feasible browser suite or Codex review and explicitly report what ran.
+
+Read [Specialist tools](references/specialist-tools.md) for setup, invocation, and evidence requirements when either route applies.
 
 ## Report subagent work
 
