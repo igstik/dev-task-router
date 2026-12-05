@@ -7,6 +7,14 @@ description: Coordinate software development tasks across Codex subagents. Use w
 
 The lead owns the outcome. Identify the acceptance checks, dependencies, and any project-required approval points. Keep a small, well-defined edit local. For substantial work, delegate independently verifiable pieces when specialization or parallelism is worth the extra context. A plan, implementation, and review can be successive stages of one assignment.
 
+## Keep context and release work focused
+
+Use GPT-6.2 Sol at medium effort for routine merge coordination, reviews, documentation, and standard releases. Use low effort for mechanical steps. Reserve Astra at high effort for a specific difficult or high-risk decision. Follow the user's model choice when specified.
+
+Keep a merge chat for one coherent PR queue. Start a fresh merge chat after the queue closes or when moving to a new phase with a long history. Pass a brief handoff with the current base SHA, deployed versions, open PRs, relevant decisions, and links to the release log and checklist.
+
+Keep tool output and handoffs concise. Return status, errors, and relevant excerpts. Save full logs or snapshots separately when needed. When compatible PRs are ready for the same release, verify the combined commit and deploy once with the required backups and checks.
+
 ## Choose the worker
 
 Use the user's requested model and effort when specified. Otherwise use the following starting points from [OpenAI model selection](https://developers.openai.com/api/docs/guides/model-selection), adapted for development. Select from models and effort levels actually offered by the running delegation tool.
